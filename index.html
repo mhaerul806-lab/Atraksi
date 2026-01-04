@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Premium | Pelajar Teknologi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700&display=swap">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-color: #00ff9d;
+            --secondary-color: #7700ff;
+            --accent-color: #ff00d4;
+            --dark-bg: #0a0a14;
+            --darker-bg: #05050a;
+            --card-bg: rgba(20, 15, 35, 0.9);
+            --text-color: #f0f0f0;
+            --admin-color: #ff9900;
+            --game-color: #00ccff;
+            --success-color: #00ff9d;
+            --warning-color: #ffcc00;
+            --danger-color: #ff4757;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigasi Premium */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 15px 0;
+            transition: all 0.3s ease;
+            background-color: rgba(10, 10, 20, 0.95);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(0, 255, 157, 0.1);
+        }
+        
+        header.scrolled {
+            padding: 10px 0;
+            box-shadow: 0 5px 25px rgba(0, 255, 157, 0.2);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 1.8rem;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 2rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+        
+        .nav-links li {
+            margin-left: 25px;
+            position: relative;
+        }
+        
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        .nav-links .admin-badge {
+            background-color: var(--admin-color);
+            color: #000;
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-weight: bold;
+            margin-left: 5px;
+        }
+        
+        /* Menu titik tiga (dropdown) */
+        .dropdown {
+            position: relative;
+        }
+        
+        .dropdown-toggle {
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+        
+        .dropdown-menu {
+            position: absolute;
+            top: 40px;
+            right: 0;
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 15px;
+            min-width: 200px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(0, 255, 157, 0.2);
+            display: none;
+            z-index: 1001;
+        }
+        
+        .dropdown-menu.active {
+            display: block;
+            animation: fadeInDown 0.3s ease;
+        }
+        
+        .dropdown-menu a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .dropdown-menu a:last-child {
+            border-bottom: none;
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 100px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-text {
+            flex: 1;
+            min-width: 300px;
+            padding-right: 40px;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .hero-image {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+            position: relative;
+            animation: fadeInRight 1s ease;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            font-family: 'Orbitron', sans-serif;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .hero h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+        
+        /* Foto Slider Premium */
+        .photo-slider {
+            width: 350px;
+            height: 350px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+            border: 3px solid var(--primary-color);
+        }
+        
+        .slides {
+            display: flex;
+            width: 400%;
+            height: 100%;
+            transition: transform 0.5s ease;
+        }
+        
+        .slide {
+            width: 25%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: var(--card-bg);
+        }
+        
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .slider-controls {
+            position: absolute;
+            bottom: 15px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .slider-dot.active {
+            background-color: var(--primary-color);
+            transform: scale(1.2);
+        }
+        
+        /* Sections umum */
+        section {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+        }
+        
+        /* About Section */
+        .about-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+        
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        .interests {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .interest-card {
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 255, 157, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .interest-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-color);
+            box-shadow: 0 10px 25px rgba(0, 255, 157, 0.2);
+        }
+        
+        .interest-card i {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        .interest-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+        
+        /* Fitur Website */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .feature-card {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(0, 255, 157, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+            box-shadow: 0 10px 20px rgba(0, 255, 157, 0.15);
+        }
+        
+        .feature-card i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        
+        /* Followers Instagram */
+        .followers-section {
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            margin-top: 50px;
+            border: 1px solid rgba(0, 255, 157, 0.2);
+            text-align: center;
+        }
+        
+        .followers-count {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin: 20px 0;
+        }
+        
+        .followers-progress {
+            height: 20px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            margin: 30px 0;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            border-radius: 10px;
+            transition: width 1s ease;
+        }
+        
+        .request-btn {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 255, 157, 0.3);
+        }
+        
+        .request-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 255, 157, 0.5);
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            border: 2px solid var(--primary-color);
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.8rem;
+            color: var(--text-color);
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        
+        .close-modal:hover {
+            color: var(--danger-color);
+        }
+        
+        /* Form */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--primary-color);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            color: var(--text-color);
+            font-size: 1rem;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        
+        /* Game Section */
+        .games-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .game-card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid rgba(0, 204, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .game-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--game-color);
+            box-shadow: 0 10px 25px rgba(0, 204, 255, 0.2);
+        }
+        
+        .game-card i {
+            font-size: 3rem;
+            color: var(--game-color);
+            margin-bottom: 20px;
+        }
+        
+        .game-card h3 {
+            color: var(--game-color);
+            margin-bottom: 15px;
+        }
+        
+        /* Admin Panel */
+        .admin-panel {
+            background-color: rgba(255, 153, 0, 0.1);
+            border: 2px solid var(--admin-color);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 50px;
+        }
+        
+        .admin-panel h3 {
+            color: var(--admin-color);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* Kontak Section */
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .contact-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100px;
+            height: 100px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            font-size: 2rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0, 255, 157, 0.3);
+        }
+        
+        .contact-link span {
+            font-size: 0.9rem;
+            margin-top: 8px;
+        }
+        
+        .contact-link:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 12px 25px rgba(0, 255, 157, 0.5);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--darker-bg);
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid rgba(0, 255, 157, 0.2);
+        }
+        
+        .copyright {
+            margin-top: 20px;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Background teknologi unik */
+        .tech-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        
+        .hexagon {
+            position: absolute;
+            width: 60px;
+            height: 34.64px;
+            background-color: rgba(0, 255, 157, 0.05);
+            margin: 17.32px 0;
+        }
+        
+        .hexagon:before,
+        .hexagon:after {
+            content: "";
+            position: absolute;
+            width: 0;
+            border-left: 30px solid transparent;
+            border-right: 30px solid transparent;
+        }
+        
+        .hexagon:before {
+            bottom: 100%;
+            border-bottom: 17.32px solid rgba(0, 255, 157, 0.05);
+        }
+        
+        .hexagon:after {
+            top: 100%;
+            border-top: 17.32px solid rgba(0, 255, 157, 0.05);
+        }
+        
+        .data-stream {
+            position: absolute;
+            color: var(--primary-color);
+            font-family: 'Orbitron', monospace;
+            font-size: 0.9rem;
+            opacity: 0.7;
+            animation: streamFlow linear infinite;
+        }
+        
+        /* Animasi */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes streamFlow {
+            from {
+                transform: translateY(100vh);
+            }
+            to {
+                transform: translateY(-100px);
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 0.5;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+        
+        /* Responsif */
+        @media (max-width: 992px) {
+            .hero-content, .about-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero-text {
+                padding-right: 0;
+                margin-bottom: 50px;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .nav-links.mobile-active {
+                display: flex;
+                flex-direction: column;
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: rgba(10, 10, 20, 0.98);
+                backdrop-filter: blur(15px);
+                padding: 30px 0;
+                z-index: 999;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            }
+            
+            .nav-links.mobile-active li {
+                margin: 15px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero h2 {
+                font-size: 1.5rem;
+            }
+            
+            section {
+                padding: 70px 0;
+            }
+            
+            .photo-slider {
+                width: 280px;
+                height: 280px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Teknologi Unik -->
+    <div class="tech-bg" id="techBg"></div>
+    
+    <!-- Header & Navigasi -->
+    <header id="header">
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">
+                    <i class="fas fa-robot"></i>PORTFOLIO_AI
+                </a>
+                
+                <div class="dropdown">
+                    <div class="dropdown-toggle" id="dropdownToggle">
+                        <i class="fas fa-ellipsis-v"></i>
+                    </div>
+                    <div class="dropdown-menu" id="dropdownMenu">
+                        <a href="#contact"><i class="fas fa-address-book"></i> Kontak Saya</a>
+                        <a href="#" id="adminBtn"><i class="fas fa-user-shield"></i> Admin Panel</a>
+                        <a href="#" id="gameBtn"><i class="fas fa-gamepad"></i> Game Center</a>
+                        <a href="#" id="followersBtn"><i class="fas fa-users"></i> Followers Instagram</a>
+                        <a href="#" id="downloadBtn"><i class="fas fa-download"></i> Download Video</a>
+                    </div>
+                </div>
+                
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home"><i class="fas fa-home"></i> Beranda</a></li>
+                    <li><a href="#about"><i class="fas fa-user"></i> Tentang</a></li>
+                    <li><a href="#features"><i class="fas fa-star"></i> Fitur</a></li>
+                    <li><a href="#games"><i class="fas fa-gamepad"></i> Game</a></li>
+                    <li><a href="#contact"><i class="fas fa-envelope"></i> Kontak</a></li>
+                    <li><a href="#" id="mobileAdminBtn"><i class="fas fa-user-shield"></i> Admin <span class="admin-badge">PRO</span></a></li>
+                </ul>
+                
+                <div class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 id="typed-text"></h1>
+                    <h2>Pelajar, Gamer & Technopreneur</h2>
+                    <p>Saya seorang pelajar yang sangat antusias dengan teknologi masa depan. Saya suka game, bisnis digital, AI, dan berbagi pengetahuan. Website ini adalah portofolio saya yang terus berkembang dengan berbagai fitur menarik.</p>
+                    <div style="margin-top: 30px;">
+                        <button class="request-btn" id="exploreBtn">Jelajahi Fitur <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="photo-slider">
+                        <div class="slides" id="slides">
+                            <div class="slide">
+                                <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80" alt="Foto Kegiatan 1">
+                            </div>
+                            <div class="slide">
+                                <img src="https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&auto=format&fit=crop&w=686&q=80" alt="Foto Kegiatan 2">
+                            </div>
+                            <div class="slide">
+                                <img src="https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1332&q=80" alt="Foto Kegiatan 3">
+                            </div>
+                            <div class="slide">
+                                <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80" alt="Foto Kegiatan 4">
+                            </div>
+                        </div>
+                        <div class="slider-controls">
+                            <div class="slider-dot active" data-slide="0"></div>
+                            <div class="slider-dot" data-slide="1"></div>
+                            <div class="slider-dot" data-slide="2"></div>
+                            <div class="slider-dot" data-slide="3"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">Tentang Saya</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Profil & Minat Saya</h3>
+                    <p>Saya adalah pelajar sekolah yang sangat tertarik dengan perkembangan teknologi terkini. Saya memiliki seseorang yang spesial dalam hidup saya yang selalu memberikan motivasi. Di waktu luang, saya mengeksplorasi berbagai bidang yang menarik.</p>
+                    
+                    <div class="interests">
+                        <div class="interest-card">
+                            <i class="fas fa-gamepad"></i>
+                            <h4>Gaming</h4>
+                            <p>Mobile games, PC games, dan game strategi favorit saya. Gaming mengasah kemampuan problem-solving.</p>
+                        </div>
+                        <div class="interest-card">
+                            <i class="fas fa-chart-line"></i>
+                            <h4>Bisnis Digital</h4>
+                            <p>Jual beli online, e-commerce, dan startup teknologi. Saya suka mempelajari model bisnis yang inovatif.</p>
+                        </div>
+                        <div class="interest-card">
+                            <i class="fas fa-robot"></i>
+                            <h4>AI & Teknologi</h4>
+                            <p>Artificial Intelligence, machine learning, dan teknologi terbaru adalah passion saya.</p>
+                        </div>
+                        <div class="interest-card">
+                            <i class="fas fa-shopping-cart"></i>
+                            <h4>Jual Beli Online</h4>
+                            <p>Saya aktif di marketplace dan platform jual beli online untuk mengasah jiwa wirausaha.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+        <div class="container">
+            <h2 class="section-title">Fitur Website</h2>
+            <div class="features">
+                <div class="feature-card">
+                    <i class="fas fa-user-shield"></i>
+                    <h3>Admin Panel</h3>
+                    <p>Panel admin pribadi yang hanya bisa diakses oleh saya. Untuk mengelola konten dan fitur website.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-gamepad"></i>
+                    <h3>Game Center</h3>
+                    <p>Berbagai game seru seperti tebak angka, balap mobil, dan lainnya. Bisa diakses setelah login.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-download"></i>
+                    <h3>Download Video</h3>
+                    <p>Download video YouTube gratis dengan kualitas HD. Mendukung berbagai format video.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Komunitas</h3>
+                    <p>Tempat berbagi file dan berkomunikasi dengan pengguna lain. Fitur premium tersedia.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-book"></i>
+                    <h3>Pelajaran</h3>
+                    <p>Koleksi pelajaran-pelajaran bermanfaat tentang teknologi, bisnis, dan pengembangan diri.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-lock"></i>
+                    <h3>Keamanan</h3>
+                    <p>Sistem keamanan multi-level untuk melindungi data dan privasi pengguna.</p>
+                </div>
+            </div>
+            
+            <!-- Followers Instagram -->
+            <div class="followers-section">
+                <h3><i class="fab fa-instagram"></i> Followers Instagram Gratis</h3>
+                <p>Dapatkan hingga 100 followers Instagram gratis! Setiap permintaan harus mendapat izin dari saya.</p>
+                
+                <div class="followers-count" id="followersCount">0</div>
+                <p>Followers tersisa: <span id="remainingFollowers">100</span>/100</p>
+                
+                <div class="followers-progress">
+                    <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+                </div>
+                
+                <button class="request-btn" id="requestFollowersBtn">
+                    <i class="fas fa-user-plus"></i> Minta Followers
+                </button>
+                <p style="margin-top: 15px; font-size: 0.9rem; color: #aaa;">Satu akun maksimal 100 followers</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Games Section -->
+    <section class="games" id="games">
+        <div class="container">
+            <h2 class="section-title">Game Center</h2>
+            <p style="text-align: center; margin-bottom: 40px;">Akses berbagai game seru setelah login ke akun Anda.</p>
+            
+            <div class="games-section">
+                <div class="game-card">
+                    <i class="fas fa-dice"></i>
+                    <h3>Tebak Angka</h3>
+                    <p>Tebak angka antara 1-100. Dapatkan skor tertinggi!</p>
+                    <button class="request-btn" style="margin-top: 15px;" onclick="openGameModal('tebakAngka')">Mainkan</button>
+                </div>
+                <div class="game-card">
+                    <i class="fas fa-car"></i>
+                    <h3>Balap Mobil</h3>
+                    <p>Game balap mobil 2D dengan kontrol sederhana.</p>
+                    <button class="request-btn" style="margin-top: 15px;" onclick="openGameModal('balapMobil')">Mainkan</button>
+                </div>
+                <div class="game-card">
+                    <i class="fas fa-puzzle-piece"></i>
+                    <h3>Puzzle</h3>
+                    <p>Game puzzle dengan gambar teknologi yang menarik.</p>
+                    <button class="request-btn" style="margin-top: 15px;" onclick="openGameModal('puzzle')">Mainkan</button>
+                </div>
+            </div>
+            
+            <!-- Admin Panel (hanya tampil untuk admin) -->
+            <div class="admin-panel" id="adminPanel" style="display: none;">
+                <h3><i class="fas fa-user-shield"></i> Admin Panel</h3>
+                <p>Panel ini hanya bisa diakses oleh Anda (admin). Gunakan untuk mengelola website.</p>
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; margin-top: 20px;">
+                    <button class="request-btn" onclick="adminAction('users')">Kelola Pengguna</button>
+                    <button class="request-btn" onclick="adminAction('content')">Kelola Konten</button>
+                    <button class="request-btn" onclick="adminAction('followers')">Kelola Followers</button>
+                    <button class="request-btn" onclick="adminAction('games')">Kelola Game</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Kontak Saya</h2>
+            <p style="text-align: center; margin-bottom: 40px;">Hubungi saya melalui media sosial berikut:</p>
+            
+            <div class="contact-links">
+                <a href="https://wa.me/6281234567890" target="_blank" class="contact-link" title="WhatsApp">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>WhatsApp</span>
+                </a>
+                <a href="https://instagram.com/username_kamu" target="_blank" class="contact-link" title="Instagram">
+                    <i class="fab fa-instagram"></i>
+                    <span>Instagram</span>
+                </a>
+                <a href="mailto:emailkamu@example.com" target="_blank" class="contact-link" title="Email">
+                    <i class="fas fa-envelope"></i>
+                    <span>Email</span>
+                </a>
+                <a href="#" class="contact-link" title="Telegram" id="telegramLink">
+                    <i class="fab fa-telegram"></i>
+                    <span>Telegram</span>
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p class="logo" style="justify-content: center; margin-bottom: 20px;">
+                <i class="fas fa-robot"></i>PORTFOLIO_AI
+            </p>
+            <p>Website Portofolio Premium dengan Fitur Lengkap</p>
+            <p class="copyright">&copy; 2023 Dibuat dengan ❤️ | Bisa diupgrade dengan fitur berbayar</p>
+        </div>
+    </footer>
+    
+    <!-- Modal untuk berbagai fitur -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="close-modal" id="closeLoginModal">&times;</div>
+            <h2 style="margin-bottom: 20px; color: var(--primary-color);"><i class="fas fa-sign-in-alt"></i> Login</h2>
+            <p style="margin-bottom: 20px;">Masuk untuk mengakses fitur game dan komunitas.</p>
+            
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" class="form-control" placeholder="Masukkan username">
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" class="form-control" placeholder="Masukkan password">
+            </div>
+            
+            <div class="form-group">
+                <label for="role">Login sebagai:</label>
+                <select id="role" class="form-control">
+                    <option value="user">Pengguna Biasa</option>
+                    <option value="admin">Admin</option>
+                </select>
+            </div>
+            
+            <button class="request-btn" style="width: 100%; margin-top: 20px;" id="loginBtn">Login</button>
+            <p style="margin-top: 15px; text-align: center; font-size: 0.9rem;">Admin: username: admin, password: admin123</p>
+        </div>
+    </div>
+    
+    <!-- Modal Followers -->
+    <div class="modal" id="followersModal">
+        <div class="modal-content">
+            <div class="close-modal" id="closeFollowersModal">&times;</div>
+            <h2 style="margin-bottom: 20px; color: var(--primary-color);"><i class="fas fa-user-plus"></i> Minta Followers Instagram</h2>
+            
+            <div class="form-group">
+                <label for="igUsername">Username Instagram</label>
+                <input type="text" id="igUsername" class="form-control" placeholder="Contoh: @username_kamu">
+            </div>
+            
+            <div class="form-group">
+                <label for="followersAmount">Jumlah Followers (maks 100)</label>
+                <input type="number" id="followersAmount" class="form-control" min="1" max="100" value="10">
+            </div>
+            
+            <div class="form-group">
+                <label for="followersNote">Pesan untuk admin (opsional)</label>
+                <textarea id="followersNote" class="form-control" rows="3" placeholder="Berikan alasan mengapa Anda membutuhkan followers..."></textarea>
+            </div>
+            
+            <button class="request-btn" style="width: 100%; margin-top: 20px;" id="submitFollowersBtn">Kirim Permintaan</button>
+            <p style="margin-top: 15px; font-size: 0.9rem; color: #aaa;">Permintaan akan diproses setelah mendapat izin dari admin (saya).</p>
+        </div>
+    </div>
+    
+    <!-- Modal Game -->
+    <div class="modal" id="gameModal">
+        <div class="modal-content">
+            <div class="close-modal" id="closeGameModal">&times;</div>
+            <div id="gameContent">
+                <!-- Konten game akan dimuat di sini -->
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Data dan State Aplikasi
+        const appState = {
+            currentUser: null,
+            isAdmin: false,
+            followers: JSON.parse(localStorage.getItem('followers')) || 0,
+            followerRequests: JSON.parse(localStorage.getItem('followerRequests')) || [],
+            gamesPlayed: JSON.parse(localStorage.getItem('gamesPlayed')) || 0
+        };
+        
+        // Elemen DOM
+        const dropdownToggle = document.getElementById('dropdownToggle');
+        const dropdownMenu = document.getElementById('dropdownMenu');
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        const header = document.getElementById('header');
+        const slides = document.getElementById('slides');
+        const dots = document.querySelectorAll('.slider-dot');
+        const techBg = document.getElementById('techBg');
+        const typedText = document.getElementById('typed-text');
+        const followersCount = document.getElementById('followersCount');
+        const remainingFollowers = document.getElementById('remainingFollowers');
+        const progressBar = document.getElementById('progressBar');
+        const adminPanel = document.getElementById('adminPanel');
+        
+        // Modal elements
+        const loginModal = document.getElementById('loginModal');
+        const followersModal = document.getElementById('followersModal');
+        const gameModal = document.getElementById('gameModal');
+        
+        // Teks untuk typing effect
+        const texts = [
+            "Halo, Saya Alex",
+            "Pelajar Sekolah",
+            "Penggemar Teknologi",
+            "Gamer & Technopreneur"
+        ];
+        let textIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        
+        // Typing Effect
+        function typeEffect() {
+            const currentText = texts[textIndex];
+            
+            if (isDeleting) {
+                typedText.textContent = currentText.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typedText.textContent = currentText.substring(0, charIndex + 1);
+                charIndex++;
+            }
+            
+            if (!isDeleting && charIndex === currentText.length) {
+                isDeleting = true;
+                setTimeout(typeEffect, 2000);
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                textIndex = (textIndex + 1) % texts.length;
+                setTimeout(typeEffect, 500);
+            } else {
+                setTimeout(typeEffect, isDeleting ? 50 : 100);
+            }
+        }
+        
+        // Background teknologi unik dengan hexagon dan data stream
+        function createTechBackground() {
+            // Hexagon pattern
+            for (let i = 0; i < 40; i++) {
+                const hexagon = document.createElement('div');
+                hexagon.classList.add('hexagon');
+                hexagon.style.left = `${Math.random() * 100}%`;
+                hexagon.style.top = `${Math.random() * 100}%`;
+                hexagon.style.opacity = Math.random() * 0.1 + 0.05;
+                hexagon.style.transform = `scale(${Math.random() * 0.5 + 0.5})`;
+                techBg.appendChild(hexagon);
+            }
+            
+            // Data stream (green code like matrix)
+            for (let i = 0; i < 15; i++) {
+                const stream = document.createElement('div');
+                stream.classList.add('data-stream');
+                stream.textContent = generateBinaryString();
+                stream.style.left = `${Math.random() * 100}%`;
+                stream.style.animationDuration = `${Math.random() * 10 + 10}s`;
+                stream.style.animationDelay = `${Math.random() * 5}s`;
+                techBg.appendChild(stream);
+            }
+        }
+        
+        function generateBinaryString() {
+            let binary = '';
+            for (let i = 0; i < 20; i++) {
+                binary += Math.round(Math.random()) + ' ';
+            }
+            return binary;
+        }
+        
+        // Slider foto
+        let currentSlide = 0;
+        
+        function showSlide(n) {
+            if (n >= slides.children.length) n = 0;
+            if (n < 0) n = slides.children.length - 1;
+            
+            slides.style.transform = `translateX(-${n * 25}%)`;
+            
+            dots.forEach(dot => dot.classList.remove('active'));
+            dots[n].classList.add('active');
+            
+            currentSlide = n;
+        }
+        
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+        
+        // Update followers display
+        function updateFollowersDisplay() {
+            followersCount.textContent = appState.followers;
+            const remaining = 100 - appState.followers;
+            remainingFollowers.textContent = remaining > 0 ? remaining : 0;
+            progressBar.style.width = `${appState.followers}%`;
+        }
+        
+        // Event Listeners
+        dropdownToggle.addEventListener('click', () => {
+            dropdownMenu.classList.toggle('active');
+        });
+        
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('mobile-active');
+        });
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!dropdownToggle.contains(e.target) && !dropdownMenu.contains(e.target)) {
+                dropdownMenu.classList.remove('active');
+            }
+            
+            if (!menuToggle.contains(e.target) && !navLinks.contains(e.target)) {
+                navLinks.classList.remove('mobile-active');
+            }
+        });
+        
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // Dot controls for slider
+        dots.forEach(dot => {
+            dot.addEventListener('click', function() {
+                const slideIndex = parseInt(this.getAttribute('data-slide'));
+                showSlide(slideIndex);
+            });
+        });
+        
+        // Auto slide
+        let slideInterval = setInterval(nextSlide, 4000);
+        
+        // Pause slider on hover
+        const slider = document.querySelector('.photo-slider');
+        slider.addEventListener('mouseenter', () => {
+            clearInterval(slideInterval);
+        });
+        
+        slider.addEventListener('mouseleave', () => {
+            slideInterval = setInterval(nextSlide, 4000);
+        });
+        
+        // Button event listeners
+        document.getElementById('exploreBtn').addEventListener('click', () => {
+            document.getElementById('features').scrollIntoView({ behavior: 'smooth' });
+        });
+        
+        document.getElementById('requestFollowersBtn').addEventListener('click', () => {
+            // Check if user is logged in
+            if (!appState.currentUser) {
+                alert('Silakan login terlebih dahulu untuk meminta followers.');
+                loginModal.classList.add('active');
+                return;
+            }
+            
+            // Check if followers limit reached
+            if (appState.followers >= 100) {
+                alert('Maaf, kuota followers gratis sudah habis!');
+                return;
+            }
+            
+            followersModal.classList.add('active');
+        });
+        
+        document.getElementById('submitFollowersBtn').addEventListener('click', () => {
+            const username = document.getElementById('igUsername').value;
+            const amount = parseInt(document.getElementById('followersAmount').value);
+            const note = document.getElementById('followersNote').value;
+            
+            if (!username) {
+                alert('Masukkan username Instagram Anda!');
+                return;
+            }
+            
+            if (amount < 1 || amount > 100) {
+                alert('Jumlah followers harus antara 1-100!');
+                return;
+            }
+            
+            if (appState.followers + amount > 100) {
+                alert(`Maaf, Anda hanya bisa meminta maksimal ${100 - appState.followers} followers lagi.`);
+                return;
+            }
+            
+            // Add to requests
+            appState.followerRequests.push({
+                username,
+                amount,
+                note,
+                date: new Date().toLocaleDateString(),
+                status: 'pending'
+            });
+            
+            localStorage.setItem('followerRequests', JSON.stringify(appState.followerRequests));
+            
+            alert(`Permintaan ${amount} followers untuk @${username} telah dikirim! Menunggu persetujuan admin.`);
+            followersModal.classList.remove('active');
+            
+            // Reset form
+            document.getElementById('igUsername').value = '';
+            document.getElementById('followersAmount').value = 10;
+            document.getElementById('followersNote').value = '';
+        });
+        
+        // Admin button
+        document.getElementById('adminBtn').addEventListener('click', () => {
+            if (!appState.currentUser || !appState.isAdmin) {
+                alert('Hanya admin yang bisa mengakses panel ini!');
+                loginModal.classList.add('active');
+                return;
+            }
+            
+            adminPanel.style.display = 'block';
+            document.getElementById('games').scrollIntoView({ behavior: 'smooth' });
+        });
+        
+        document.getElementById('mobileAdminBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('adminBtn').click();
+        });
+        
+        // Game button
+        document.getElementById('gameBtn').addEventListener('click', () => {
+            if (!appState.currentUser) {
+                alert('Silakan login terlebih dahulu untuk mengakses game!');
+                loginModal.classList.add('active');
+                return;
+            }
+            
+            document.getElementById('games').scrollIntoView({ behavior: 'smooth' });
+        });
+        
+        // Followers button in dropdown
+        document.getElementById('followersBtn').addEventListener('click', () => {
+            document.getElementById('requestFollowersBtn').click();
+        });
+        
+        // Download button
+        document.getElementById('downloadBtn').addEventListener('click', () => {
+            alert('Fitur download video YouTube akan diarahkan ke halaman khusus.');
+            // Di implementasi lengkap, ini akan membuka halaman download
+        });
+        
+        // Login modal
+        document.getElementById('loginBtn').addEventListener('click', () => {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const role = document.getElementById('role').value;
+            
+            if (!username || !password) {
+                alert('Masukkan username dan password!');
+                return;
+            }
+            
+            // Simple authentication
+            if (role === 'admin' && username === 'admin' && password === 'admin123') {
+                appState.currentUser = username;
+                appState.isAdmin = true;
+                alert('Login sebagai admin berhasil!');
+                adminPanel.style.display = 'block';
+            } else if (role === 'user') {
+                appState.currentUser = username;
+                appState.isAdmin = false;
+                alert(`Selamat datang ${username}!`);
+            } else {
+                alert('Login gagal! Periksa username dan password.');
+                return;
+            }
+            
+            loginModal.classList.remove('active');
+            
+            // Reset form
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+        });
+        
+        // Modal close buttons
+        document.getElementById('closeLoginModal').addEventListener('click', () => {
+            loginModal.classList.remove('active');
+        });
+        
+        document.getElementById('closeFollowersModal').addEventListener('click', () => {
+            followersModal.classList.remove('active');
+        });
+        
+        document.getElementById('closeGameModal').addEventListener('click', () => {
+            gameModal.classList.remove('active');
+        });
+        
+        // Close modals when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === loginModal) {
+                loginModal.classList.remove('active');
+            }
+            if (e.target === followersModal) {
+                followersModal.classList.remove('active');
+            }
+            if (e.target === gameModal) {
+                gameModal.classList.remove('active');
+            }
+        });
+        
+        // Game functions
+        function openGameModal(gameType) {
+            if (!appState.currentUser) {
+                alert('Silakan login terlebih dahulu!');
+                loginModal.classList.add('active');
+                return;
+            }
+            
+            let gameHTML = '';
+            
+            switch(gameType) {
+                case 'tebakAngka':
+                    gameHTML = `
+                        <h2 style="margin-bottom: 20px; color: var(--game-color);"><i class="fas fa-dice"></i> Tebak Angka</h2>
+                        <p style="margin-bottom: 20px;">Tebak angka antara 1-100. Anda punya 10 kesempatan!</p>
+                        <div style="text-align: center;">
+                            <input type="number" id="guessInput" min="1" max="100" class="form-control" style="width: 200px; margin: 0 auto 20px;" placeholder="Masukkan tebakan">
+                            <button class="request-btn" id="guessBtn">Tebak!</button>
+                            <div style="margin-top: 20px;">
+                                <p id="gameMessage"></p>
+                                <p>Kesempatan tersisa: <span id="attemptsLeft">10</span></p>
+                                <p>Tebakan sebelumnya: <span id="previousGuesses"></span></p>
+                            </div>
+                        </div>
+                    `;
+                    break;
+                    
+                case 'balapMobil':
+                    gameHTML = `
+                        <h2 style="margin-bottom: 20px; color: var(--game-color);"><i class="fas fa-car"></i> Balap Mobil</h2>
+                        <p style="margin-bottom: 20px;">Gunakan tombol A/D atau panah kiri/kanan untuk mengemudi!</p>
+                        <div style="text-align: center;">
+                            <div style="background: #111; height: 300px; border-radius: 10px; position: relative; overflow: hidden; margin-bottom: 20px;">
+                                <div id="car" style="position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); font-size: 3rem; color: var(--primary-color);">🚗</div>
+                                <div id="road" style="position: absolute; top: 0; left: 45%; width: 10%; height: 100%; background: #555;"></div>
+                            </div>
+                            <div>
+                                <p>Skor: <span id="gameScore">0</span></p>
+                                <button class="request-btn" id="startRaceBtn">Mulai Balapan!</button>
+                            </div>
+                        </div>
+                    `;
+                    break;
+                    
+                case 'puzzle':
+                    gameHTML = `
+                        <h2 style="margin-bottom: 20px; color: var(--game-color);"><i class="fas fa-puzzle-piece"></i> Puzzle Teknologi</h2>
+                        <p style="margin-bottom: 20px;">Susun potongan gambar dengan benar!</p>
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 20px;">
+                            ${Array.from({length: 9}, (_, i) => 
+                                `<div style="width: 80px; height: 80px; background: #333; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 1.5rem;" onclick="puzzleClick(${i})">${i+1}</div>`
+                            ).join('')}
+                        </div>
+                        <button class="request-btn" id="shufflePuzzleBtn">Acak Puzzle</button>
+                        <p style="margin-top: 20px;" id="puzzleMessage">Susun angka 1-9 secara berurutan!</p>
+                    `;
+                    break;
+            }
+            
+            document.getElementById('gameContent').innerHTML = gameHTML;
+            gameModal.classList.add('active');
+            
+            // Initialize game based on type
+            if (gameType === 'tebakAngka') {
+                initGuessNumberGame();
+            } else if (gameType === 'balapMobil') {
+                initCarGame();
+            }
+        }
+        
+        function initGuessNumberGame() {
+            const secretNumber = Math.floor(Math.random() * 100) + 1;
+            let attemptsLeft = 10;
+            let previousGuesses = [];
+            
+            document.getElementById('guessBtn').addEventListener('click', () => {
+                const guess = parseInt(document.getElementById('guessInput').value);
+                
+                if (isNaN(guess) || guess < 1 || guess > 100) {
+                    document.getElementById('gameMessage').textContent = 'Masukkan angka antara 1-100!';
+                    document.getElementById('gameMessage').style.color = 'var(--warning-color)';
+                    return;
+                }
+                
+                previousGuesses.push(guess);
+                attemptsLeft--;
+                
+                document.getElementById('previousGuesses').textContent = previousGuesses.join(', ');
+                document.getElementById('attemptsLeft').textContent = attemptsLeft;
+                
+                if (guess === secretNumber) {
+                    document.getElementById('gameMessage').textContent = `Selamat! Anda menebak angka ${secretNumber} dengan benar!`;
+                    document.getElementById('gameMessage').style.color = 'var(--success-color)';
+                    document.getElementById('guessBtn').disabled = true;
+                    
+                    // Update games played
+                    appState.gamesPlayed++;
+                    localStorage.setItem('gamesPlayed', JSON.stringify(appState.gamesPlayed));
+                } else if (attemptsLeft === 0) {
+                    document.getElementById('gameMessage').textContent = `Game over! Angka yang benar adalah ${secretNumber}.`;
+                    document.getElementById('gameMessage').style.color = 'var(--danger-color)';
+                    document.getElementById('guessBtn').disabled = true;
+                } else {
+                    const hint = guess < secretNumber ? 'terlalu rendah' : 'terlalu tinggi';
+                    document.getElementById('gameMessage').textContent = `Salah! Tebakan Anda ${hint}.`;
+                    document.getElementById('gameMessage').style.color = 'var(--warning-color)';
+                }
+                
+                document.getElementById('guessInput').value = '';
+                document.getElementById('guessInput').focus();
+            });
+        }
+        
+        function initCarGame() {
+            let score = 0;
+            let carPosition = 50;
+            let gameInterval;
+            
+            document.getElementById('startRaceBtn').addEventListener('click', () => {
+                score = 0;
+                carPosition = 50;
+                document.getElementById('gameScore').textContent = score;
+                
+                // Move car with keyboard
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'a' || e.key === 'ArrowLeft') {
+                        carPosition = Math.max(10, carPosition - 5);
+                    } else if (e.key === 'd' || e.key === 'ArrowRight') {
+                        carPosition = Math.min(90, carPosition + 5);
+                    }
+                    
+                    document.getElementById('car').style.left = `${carPosition}%`;
+                });
+                
+                // Game loop
+                if (gameInterval) clearInterval(gameInterval);
+                
+                gameInterval = setInterval(() => {
+                    score++;
+                    document.getElementById('gameScore').textContent = score;
+                    
+                    // Random road movement
+                    const road = document.getElementById('road');
+                    const currentLeft = parseFloat(road.style.left || '45');
+                    road.style.left = `${currentLeft + (Math.random() * 4 - 2)}%`;
+                    
+                    // Check if car is still on road
+                    if (carPosition < currentLeft || carPosition > currentLeft + 10) {
+                        clearInterval(gameInterval);
+                        document.getElementById('gameMessage').textContent = `Game over! Skor akhir: ${score}`;
+                        document.getElementById('gameMessage').style.color = 'var(--danger-color)';
+                        
+                        // Update games played
+                        appState.gamesPlayed++;
+                        localStorage.setItem('gamesPlayed', JSON.stringify(appState.gamesPlayed));
+                    }
+                }, 100);
+            });
+        }
+        
+        function puzzleClick(index) {
+            // Puzzle game logic
+            document.getElementById('puzzleMessage').textContent = `Anda mengklik kotak ${index + 1}!`;
+        }
+        
+        function adminAction(action) {
+            alert(`Admin action: ${action} - Fitur ini dalam pengembangan lebih lanjut.`);
+            
+            if (action === 'followers') {
+                // Approve pending follower requests
+                if (appState.followerRequests.length > 0) {
+                    const lastRequest = appState.followerRequests[appState.followerRequests.length - 1];
+                    const approve = confirm(`Approve request: ${lastRequest.amount} followers untuk @${lastRequest.username}?`);
+                    
+                    if (approve) {
+                        appState.followers += lastRequest.amount;
+                        localStorage.setItem('followers', JSON.stringify(appState.followers));
+                        updateFollowersDisplay();
+                        
+                        lastRequest.status = 'approved';
+                        localStorage.setItem('followerRequests', JSON.stringify(appState.followerRequests));
+                        
+                        alert(`Permintaan followers untuk @${lastRequest.username} disetujui!`);
+                    }
+                } else {
+                    alert('Tidak ada permintaan followers yang tertunda.');
+                }
+            }
+        }
+        
+        // Telegram link
+        document.getElementById('telegramLink').addEventListener('click', (e) => {
+            e.preventDefault();
+            alert('Telegram: @username_telegram (ganti dengan username Telegram Anda)');
+        });
+        
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            typeEffect();
+            createTechBackground();
+            showSlide(0);
+            updateFollowersDisplay();
+            
+            // Check if user was previously logged in
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                appState.currentUser = savedUser;
+                appState.isAdmin = localStorage.getItem('isAdmin') === 'true';
+                
+                if (appState.isAdmin) {
+                    adminPanel.style.display = 'block';
+                }
+            }
+        });
+    </script>
+</body>
+</html>
